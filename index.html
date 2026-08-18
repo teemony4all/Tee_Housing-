@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Tee Housing Concept</title>
+    </head>
+</html>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background: #fff;
+    line-height: 1.6;
+}
+
+/* Navigation */
+
+header {
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo,
+.footer-logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #173b2d;
+}
+
+.logo span,
+.footer-logo span {
+    color: #c49a4a;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #c49a4a;
+}
+
+.nav-button,
+.primary-button {
+    background: #173b2d;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+/* Hero */
+
+.hero {
+    min-height: 650px;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    padding: 40px 25px;
+    color: white;
+}
+
+.small-title,
+.section-heading p,
+.about-content > p {
+    color: #c49a4a;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #e0b760;
+}
+
+.hero-content > p {
+    max-width: 600px;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.secondary-button {
+    color: white;
+    border: 1px solid white;
+    padding: 11px 22px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+/* Search */
+
+.search-section {
+    max-width: 1100px;
+    margin: -55px auto 80px;
+    position: relative;
+    background: white;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+}
+
+.search-section h2 {
+    margin-bottom: 20px;
+}
+
+.search-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 15px;
+}
+
+.search-box label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.search-box input,
+.search-box select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+}
+
+.search-box button,
+.contact-form button {
+    border: none;
+    background: #c49a4a;
+    color: white;
+    padding: 0 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* Property Cards */
+
+.property-grid {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.property-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.property-image {
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.house-one {
+    background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80");
+}
+
+.house-two {
+    background-image: url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80");
+}
+
+.house-three {
+    background-image: url("https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80");
+}
+
+.property-image span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #173b2d;
+    color: white;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 3px;
+}
+
+.property-info {
+    padding: 22px;
+}
+
+.property-info h3 {
+    color: #173b2d;
+    margin-bottom: 5px;
+}
+
+.location {
+    color: #777;
+    margin-bottom: 18px;
+}
+
+.details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #666;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.property-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+}
+
+.property-bottom strong {
+    color: #173b2d;
+}
+
+.property-bottom a {
+    color: #c49a4a;
+    text-decoration: none;
+}
+
+/* services section */
+
+.section-heading{
+    text-align: center;
+    margin: 50px 0px 20px 0px;
+    font-size:2rem;
+}
+
+.section-heading-border{
+    width: 100px;
+    height: 4px;
+    background-color: #f1d205;
+    margin: 0 auto 30px auto;
+}
+
+.services{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    text-align: center;
+    padding: 50px;
+  
+}
+
+.service{
+    padding:20px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+    border-radius:10px;
+}
+
+.service-icon .bi{
+    font-size: 50px;
+    color:#ff6f61;
+}
+.gallery{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.gallery-item{
+    width:30%;
+    
+}
+
+.gallery-item:hover{
+    transform:scale(1.1);
+    transition: 0.8s ease-in-out;
+}
+
+.gallery-item img{
+    width: 100%;
+    height: 200px; 
+    border-radius: 10px;  
+}
+/* == AGENTS SECTION == */
+
+.agents {
+    background: #f5f6f4;
+    padding: 80px 25px;
+}
+
+.agent-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.agent-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s ease,
+}
+
+.agent-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.agent-photo {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Agents */
+
+.agent-one {
+    background-image: url("https://americanprofessionguide.com/wp-content/uploads/2024/11/Balancing-Work-and-Life-as-a-Real-Estate-Agent.jpeg");
+}
+
+.agent-two {
+    background-image: url("https://tse4.mm.bing.net/th/id/OIP.M1SfO25QBwekSxh7fTR6MgHaHa?r=0&pid=Api&h=220&P=0");
+}
+
+.agent-three {
+    background-image: url("https://img.freepik.com/premium-photo/smiling-real-estate-agent-with-house-model_485374-23602.jpg");
+}
+
+.agent-info {
+    padding: 25px;
+}
+
+.agent-info h3 {
+    color: #173b2d;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.agent-role {
+    color: #c49a4a;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.agent-info > p:not(.agent-role) {
+    color: #666;
+    font-size: 14px;
+}
+
+.agent-contact {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.agent-contact a {
+    text-decoration: none;
+    color: white;
+    background: #173b2d;
+    padding: 9px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.agent-contact a:hover {
+    background: #c49a4a;
+}
+
+
+/* == CONTACT SECTION == */
+
+.contact {
+    padding: 80px 25px;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+
+    background: white;
+}
+
+.contact-details {
+    padding: 20px;
+}
+
+.contact-details h3 {
+    font-size: 28px;
+    color: #173b2d;
+    margin-bottom: 15px;
+}
+
+.contact-details > p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    margin-bottom: 22px;
+}
+
+.contact-item strong {
+    color: #173b2d;
+}
+
+.contact-item p {
+    color: #666;
+    margin-top: 3px;
+}
+
+
+
+
+</style>
+<body>
+    <!-- hero-section -->
+    <header class="header-cont">
+        <nav class="navbar">
+            <div class="logo">
+                <h2>Tee Housing Agency</h2>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#Home">Home</li>
+                <li><a href="#propereties">Properties</a></li>
+                <li><a href="#team">Our Team</a></li>
+                <li><a href="contact">Contact</a></li>
+                <li><a href="services">Services</a></li>
+                <li><a href="about">About</a></li>
+            
+            </ul>
+        </nav>
+
+       
+        </header>  <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="small-title">FIND YOUR PERFECT HOME</p>
+
+            <h1>
+                Your Dream Home
+                <br>
+                <span>Starts Here.</span>
+            </h1>
+
+            <p>
+                Discover beautiful homes, apartments and properties
+                in the best locations at the right price.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#properties" class="primary-button">Explore Properties</a>
+                <a href="#contact" class="secondary-button">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+  <!-- hero-section ends -->
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <h2>Find Your Property</h2>
+
+        <div class="search-box">
+            <div>
+                <label>Location</label>
+                <input type="text" placeholder="Enter location">
+            </div>
+
+            <div>
+                <label>Property Type</label>
+                <select>
+                    <option>All Properties</option>
+                    <option>House</option>
+                    <option>Apartment</option>
+                    <option>Land</option>
+                    <option>Office</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Price Range</label>
+                <select>
+                    <option>Any Price</option>
+                    <option>₦10M - ₦30M</option>
+                    <option>₦30M - ₦50M</option>
+                    <option>₦50M - ₦100M</option>
+                    <option>₦100M+</option>
+                </select>
+            </div>
+
+            <button>Search</button>
+        </div>
+    </section>
+
+
+
+    <!-- Services section -->
+
+     <section class="services-cont">
+
+        <h2 class="section-heading">Our Services</h2>
+
+            <div class="section-heading-border"></div>
+
+        <div class="services">
+
+            <div class="service">
+                <div class="service-icon">
+            
+
+                     <img src="property sales.webp" width="250px" height="250px" alt="">
+                </div>
+                <h3>Property Sales</h3>
+                <p>We help clients find and purchase properties that match their needs and budget. </p>
+
+            </div>
+
+            <div class="service">
+                <div class="service-icon">
+                     <img src="house-rental-logo-design-with-luxury-concept-vector.jpg" width="250px" height="250px" alt="">
+                </div>
+                <h3>Property Rentals</h3>
+                <p>Find comfortable and affordable homes, apartments and commercial spaces.</p>
+            </div>
+
+            <div class="service">
+                <div class="service-icon">
+                     <img src="property investment.jpg" width="250px" height="250px" alt="">
+                </div>
+                <h3>Property Investment</h3>
+                <p>Get professional guidance ton make smart and profitable real estate investments.</p>
+            </div>
+        </div>
+     </section>
+ <!-- Properties -->
+    <section class="properties" id="properties">
+        <div class="section-heading">
+            <p>OUR PROPERTIES</p>
+            <h2>Property Listing</h2>
+            <span>Explore some of our finest properties available for sale and rent.</span>
+        </div>
+
+        <div class="property-grid">
+
+            <div class="property-card">
+                <div class="property-image house-one">
+                    <span>FOR SALE</span>
+                </div>
+
+                <div class="property-info">
+                    <h3>Luxury Family Home</h3>
+                    <p class="location">📍 Abuja, Nigeria</p>
+
+                    <div class="details">
+                        <span>🛏 4 Beds</span>
+                        <span>🛁 3 Baths</span>
+                        <span>📐 450 m²</span>
+                    </div>
+
+                    <div class="property-bottom">
+                        <strong>₦85,000,000</strong>
+                        <a href="#contact">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <div class="property-image house-two">
+                    <span>FOR RENT</span>
+                </div>
+
+                <div class="property-info">
+                    <h3>Modern City Apartment</h3>
+                    <p class="location">📍 Lagos, Nigeria</p>
+
+                    <div class="details">
+                        <span>🛏 3 Beds</span>
+                        <span>🛁 2 Baths</span>
+                        <span>📐 220 m²</span>
+                    </div>
+
+                    <div class="property-bottom">
+                        <strong>₦5,500,000/year</strong>
+                        <a href="#contact">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <div class="property-image house-three">
+                    <span>FOR SALE</span>
+                </div>
+
+                <div class="property-info">
+                    <h3>Contemporary Duplex</h3>
+                    <p class="location">📍 Port Harcourt, Nigeria</p>
+
+                    <div class="details">
+                        <span>🛏 5 Beds</span>
+                        <span>🛁 4 Baths</span>
+                        <span>📐 600 m²</span>
+                    </div>
+
+                    <div class="property-bottom">
+                        <strong>₦120,000,000</strong>
+                        <a href="#contact">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+     <!-- Services section ends-->
+
+     <!-- Gallery -->
+      <section class="gallery-cont" id="gallery">
+
+        <h2 class="section-heading">Gallery</h2>
+        
+
+            <div class="section-heading-border"></div>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <a href="property 1.jpeg">
+                    <img src="property 1.jpeg" width="250px" height="250px">
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="property 2.jpeg" >
+                    <img src="property 2.jpeg" width="250px" height="250px">
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="property 3.jpg" >
+                    <img src="property 3.jpg" width="250px" height="250px" >
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="property 4.jpg" >
+                    <img src="property 4.jpg" width="250px" height="250px" >
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="property 5.jpeg" >
+                    <img src="property 5.jpeg" width="250px" height="250px" >
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="property 6.jpeg" >
+                    <img src="property 6.jpeg" width="250px" height="250px" >
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="property 7.webp" >
+                    <img src="property 7.webp" width="250px" height="250px" >
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="property 8.jpeg" >
+                    <img src="property 8.jpeg" width="250px" height="250px" >
+                </a>
+            </div>
+            <div class="gallery-item">
+                <a href="property 9.JPG" >
+                    <img src="property 9.JPG" width="250px" height="250px" >
+                </a>
+            </div>
+
+            
+        </div>
+      </section>
+
+      <!--Gallery section ends-->
+     <!-- Agents Section -->
+<section class="agents" id="agents">
+    <div class="section-heading">
+        <p>MEET OUR TEAM</p>
+        <h2>Our Real Estate Agents</h2>
+        <span>Our agents are ready to help you find your perfect home.</span>
+    </div>
+
+    <div class="agent-grid">
+
+        <div class="agent-card">
+            <div class="agent-photo agent-one"></div>
+            <div class="agent-info">
+                <h3>James Johnson</h3>
+                <p class="agent-role">Senior Property Consultant</p>
+                
+                <div class="agent-contact">
+                    <a href="mailto:sarah@teehomes.com">✉ Email</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="agent-card">
+            <div class="agent-photo agent-two"></div>
+            <div class="agent-info">
+                <h3>Akinsooto Stella</h3>
+                <p class="agent-role">Real Estate Consultant</p>
+                <div class="agent-contact">
+                    
+                    <a href="mailto:akinsootostella@teehomes.com">✉ Email</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="agent-card">
+            <div class="agent-photo agent-three"></div>
+            <div class="agent-info">
+                <h3>Folajimi Isreal</h3>
+                <p class="agent-role">Property Manager</p>
+                <div class="agent-contact">
+                    <a href="mailto:jimmy@teehomes.com">✉ Email</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+
+    <div class="section-heading">
+        <p>CONTACT US</p>
+        <h2>Let's Talk About Your Property</h2>
+        
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-details">
+
+            <h3>Get In Touch</h3>
+
+            <p>
+                Our team is available to help you with property sales,
+                rentals, land and real estate investment.
+            </p>
+
+            <div class="contact-item">
+                <strong> Office Address</strong>
+                <p>New Horizon, Ibadan, Nigeria</p>
+            </div>
+
+            <div class="contact-item">
+                <strong> Phone</strong>
+                <p>+234 9039189645</p>
+            </div>
+
+            <div class="contact-item">
+                <strong> Email</strong>
+                <p>tee@teeShomes.com</p>
+            </div>
+
+            <div class="contact-item">
+                <strong> Opening Hours</strong>
+                <p>Monday - Saturday: 8:00 AM - 6:00 PM</p>
+            </div>
+
+        </div>
+
+
+        
+</section>
+
+
+</html>
